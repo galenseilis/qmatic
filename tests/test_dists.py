@@ -53,3 +53,23 @@ def test_sample_mm1_len_seq_validates_inputs():
         sample_mm1_len_seq(10.0, 5, [1.0, 1.0, 3.0], [1.0, 1.0, 1.0], [1.0, 1.0, 1.0])
     with pytest.raises(ValueError):  # t not beyond the last rate change
         sample_mm1_len_seq(2.0, 5, [1.0, 2.0, 3.0], [1.0, 1.0, 1.0], [1.0, 1.0, 1.0])
+
+
+def test_sample_mm1_len_seq_uses_interval_durations():
+    taus = [1.0, 2.0, 3.0]
+    lambdas = [1.0, 1.0, 2.0]
+    mus = [1.0, 1.0, 2.0]
+    t = 10.0
+    k0 = 5
+
+    np.random.seed(0)
+    expected = k0
+    prev = 0.0
+    for tau, lam, mu in zip(taus, lambdas, mus):
+        expected = mm1_len().rvs(lam, mu, int(expected), tau - prev)
+        prev = tau
+    expected = mm1_len().rvs(lambdas[-1], mus[-1], int(expected), t - prev)
+
+    np.random.seed(0)
+    got = sample_mm1_len_seq(t, k0, taus, lambdas, mus)
+    assert got == expected
