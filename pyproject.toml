@@ -10,7 +10,7 @@ authors = [
 ]
 description = "Mathematical functions for queueing theory."
 readme = "README.md"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 dependencies = [
     "numpy>=1.20",
     "scipy>=1.6",
