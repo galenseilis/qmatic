@@ -130,10 +130,12 @@ def sample_mm1_len_seq(t, k0, taus, lambdas, mus):
         raise ValueError("t must be greater than max(taus).")
 
     k = k0
+    prev = 0.0
     for tau, lam, mu in zip(taus, lambdas, mus):
-        k = dist.rvs(lam, mu, int(k), tau)
+        k = dist.rvs(lam, mu, int(k), tau - prev)
+        prev = tau
 
-    return dist.rvs(lambdas[-1], mus[-1], int(k), t)
+    return dist.rvs(lambdas[-1], mus[-1], int(k), t - prev)
 
 
 if __name__ == "__main__":
